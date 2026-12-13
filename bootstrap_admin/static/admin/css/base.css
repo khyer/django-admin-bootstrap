@@ -282,6 +282,28 @@ select {
   box-shadow: none;
   z-index: 1001;
 }
+#user-tools .dropdown-menu form {
+  margin: 0;
+}
+#user-tools .dropdown-menu form button {
+  background: none;
+  border: 0;
+  clear: both;
+  color: #333333;
+  display: block;
+  font-weight: 400;
+  line-height: 1.42857143;
+  padding: 3px 20px;
+  text-align: left;
+  white-space: nowrap;
+  width: 100%;
+}
+#user-tools .dropdown-menu form button:hover,
+#user-tools .dropdown-menu form button:focus {
+  background-color: #f5f5f5;
+  color: #262626;
+  text-decoration: none;
+}
 .main-header:hover #user-tools {
   opacity: 1;
 }

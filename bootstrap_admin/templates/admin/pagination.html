@@ -3,7 +3,7 @@
 <ul class="paginator pagination">
   {% if pagination_required %}
     {% for i in page_range %}
-      {% if i == "." %}
+      {% if i == cl.paginator.ELLIPSIS or i == "." %}
         <li class="disabled">
           <a href="#">...</a>
         </li>

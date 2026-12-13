@@ -143,16 +143,22 @@
                       </li>
                     {% endif %}
                     <li>
-                      <a href="{% url 'admin:logout' %}">{% trans 'Log out' %}</a>
+                      <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">{% trans 'Log out' %}</button>
+                      </form>
                     </li>
                   </ul>
                 </div>
                 {% if docsroot %}
                   <a href="{{ docsroot }}" title="{% trans 'Documentation' %}" class="btn btn-default hidden-sm"><span class="glyphicon glyphicon-book"></span></a>
                 {% endif %}
-                <a href="{% url 'admin:logout' %}" title="{% trans 'Log out' %}" class="btn btn-default hidden-xs">
-                  <span class="glyphicon glyphicon-off"></span>
-                </a>
+                <form id="logout-form-icon" method="post" action="{% url 'admin:logout' %}" class="btn-group hidden-xs">
+                  {% csrf_token %}
+                  <button type="submit" title="{% trans 'Log out' %}" class="btn btn-default">
+                    <span class="glyphicon glyphicon-off"></span>
+                  </button>
+                </form>
               </div>
             </div>
           {% endblock main_header %}
